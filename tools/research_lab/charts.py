@@ -139,8 +139,11 @@ def dos(text, projected=(), zero=0.0, reference="absolute"):
         raise ValueError("能量参考与零点不符")
 
     def table(s, partial):
-        header = " ".join(row for row in s.lower().splitlines() if row.lstrip().startswith("#"))
-        if re.search(r"hartree|\bry\b|\bik\b", header) or ("ev" not in header and header):
+        header = "\n".join(row.lstrip() for row in s.lower().splitlines() if row.lstrip().startswith("#"))
+        # Match the energy column itself. Neither meV nor a later DOS (states/eV) declares an eV axis.
+        ev_axis = re.search(r"^#\s*(?:energy|e\s*[-−]\s*e_?f|e)?[\s_:/]*[\[(]?\s*ev\b", header, re.M)
+        incompatible = re.search(r"hartree|\b(?:ik|ry|ha|[fpnuµμmkgt]ev)\b", header.replace("_", " "))
+        if incompatible or (header and not ev_axis):
             raise ValueError("DOS 需要非 k 分辨的 eV 能量轴")
         split = bool(re.search(r"dos[_ -]?(up|dw|down)", header))
         values = [

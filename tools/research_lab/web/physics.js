@@ -187,7 +187,12 @@ const Physics = (() => {
     const T=r.T_K?positive(r.T_K,'T_K'):null
     // The legacy BoltzTraP column can be signed. Compare every explicit concentration in cm^-3.
     const densities=['n_cm3','n_cm-3','n_opt_cm3'].filter(k=>r[k]).map(k=>Math.abs(number(r[k],k)))
-    if(r.n_m3)densities.push(positive(r.n_m3,'n_m3')/1e6)
+    if(r.n_m3){
+      // Shift the original decimal exponent so exact grouping keys round only once (1e23 m^-3 = 1e17 cm^-3).
+      positive(r.n_m3,'n_m3')
+      const [mantissa,exponent='0']=String(r.n_m3).trim().split(/[EeDd]/)
+      densities.push(positive(mantissa+'e'+(Number(exponent)-6),'n_m3'))
+    }
     const n=densities[0]??null
     if(densities.some(v=>Math.abs(v-n)>Math.abs(n)*1e-10))reasons.push('浓度列或单位换算冲突')
     if(r.n_opt_cm3&&number(r.n_opt_cm3)<=0)reasons.push('峰值浓度须为正的浓度幅值')

@@ -28,7 +28,7 @@ class Figures(Sandbox):
         self.assertFalse((self.work/"a.svg").exists())
 
     def test_dos(self):
-        dos = self.put("dos", "# E (eV) dos(E) Int dos(E)\n0 3 0\n1 4 6")
+        dos = self.put("dos", "# rev 2\n# E (eV) dos(E) Int dos(E)\n0 3 0\n1 4 6")
         a = self.put("A", "# E (eV) ldos(E) pdos(E)\n0 1 1\n1 2 2")
         b = self.put("B", "# E (eV) ldos(E) pdos(E)\n0 0 0\n1 1 1")
         r = self.cli("plot_qe_dos", dos, *self.opts, "--pdos", "s", a, "--pdos", "s", b)
@@ -46,6 +46,17 @@ class Figures(Sandbox):
         dos = self.put("dos", "0 3 0\n1 4 4")
         for bad in ("0 1 1\n2 1 1", "0 nan 0\n1 4 4", "0 1 1\n0 4 4"):
             self.cli("plot_qe_dos", dos, *self.opts, "--pdos", "s", self.put("p", bad), code=2)
+        self.assertFalse((self.work / "a.svg").exists())
+
+    def test_dos_rejects_non_ev_units_before_plotting(self):
+        rows = "0 1 0\n1000 2 2\n"
+        total = self.put("total", "# E (eV) dos(E) Int dos(E)\n" + rows)
+        for label in ("E (meV)", "E_keV", "Energy [Ha]"):
+            with self.subTest(label=label):
+                dos = self.put("dos", f"# {label} DOS (states/eV) Int\n" + rows)
+                self.cli("plot_qe_dos", dos, *self.opts, code=2)
+        part = self.put("p", "# E (meV) ldos(E) pdos(E)\n" + rows)
+        self.cli("plot_qe_dos", total, *self.opts, "--pdos", "s", part, code=2)
         self.assertFalse((self.work / "a.svg").exists())
 
     def test_wannier(self):

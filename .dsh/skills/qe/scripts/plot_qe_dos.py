@@ -24,7 +24,8 @@ def density(path, spin, projected=False):
     header = " ".join(headers)
     if not np.all(np.diff(data[:, 0]) > 0):
         raise ValueError("能量列须严格递增")
-    if "ry)" in header or "hartree" in header:
+    # Keep legacy unitless spin headers, but never plot a prefixed eV scale as eV.
+    if re.search(r"hartree|\b(?:ry|ha|[fpnuµμmkgt]ev)\b", header.replace("_", " ")):
         raise ValueError("能量必须是 eV")
     split = bool(re.search(r"dos\s*[_-]?(?:up|down|dw)", header))
     if (split and not spin) or (spin and "dos(" in header and not split):

@@ -115,6 +115,19 @@ class ChartTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 charts.dos(total, [("x", data)])
 
+    def test_dos_requires_ev_on_the_energy_axis(self):
+        rows = "0 1 0\n1000 2 2\n"
+        for label in ("E (eV)", "E(eV)", "E_eV", "Energy [eV]", "E-EF (eV)"):
+            with self.subTest(label=label):
+                chart = charts.dos(f"# {label} dos(E) Int dos(E)\n" + rows)
+                self.assertEqual(chart["x"], [0, 1000])
+        self.assertEqual(charts.dos(rows)["x"], [0, 1000])
+        for label in ("E (meV)", "E_keV", "Energy [Ha]", "E", "E (meV)\n# eV calibration"):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "eV"):
+                charts.dos(f"# {label} DOS (states/eV) Int\n" + rows)
+        with self.assertRaisesRegex(ValueError, "eV"):
+            charts.dos(rows, [("X", "# E (meV) ldos(E) pdos(E)\n" + rows)])
+
     def test_import_declaration_and_local_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)

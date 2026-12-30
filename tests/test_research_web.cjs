@@ -22,6 +22,27 @@ test('unit conversions, open-circuit subtraction, PF and ZT',()=>{
   near(c.values.zt,.6);near(c.values.tau,10)
   assert.equal(P.optima([c])[0].tBoundary,true)
 })
+test('equivalent densities in m^-3 and cm^-3 cannot bypass duplicate checks or enter ZT rankings',()=>{
+  const a={...base,n_cm3:'1e17'}
+  const b={...base,n_cm3:'',n_m3:'1e23',evidence:'row2'}
+  const rows=P.transport([a,b],src)
+  assert.deepEqual(rows.map(r=>r.n),[1e17,1e17])
+  assert.ok(rows.every(r=>r.reasons.some(s=>s.includes('同一工况'))&&r.values.zt===undefined))
+  assert.deepEqual(P.optima(rows),[])
+  const distinct=P.transport([a,{...b,n_m3:'1.0000000000000002e23'}],src)
+  assert.notEqual(distinct[0].n,distinct[1].n)
+  assert.equal(P.optima(distinct)[0].count,2)
+})
+test('explicit joins match equivalent density units including Fortran exponents',()=>{
+  const a={...base,n_cm3:'1e17',join_id:'j',kL_WmK:''}
+  const b={...base,n_cm3:'',join_id:'j',S_uVK:'',sigma_Sm:'',ke_closed_WmK:'',evidence:'row2'}
+  for(const n_m3 of ['1D+23','.1d24','100000000000000000000000']){
+    const rows=P.transport([a,{...b,n_m3}],src)
+    assert.equal(rows.length,1)
+    near(rows[0].values.zt,.6)
+  }
+  for(const n_m3 of ['-1e23','0','1e','1e2e3','1e999'])assert.throws(()=>one({n_cm3:'',n_m3}),/n_m3/)
+})
 test('guard nonphysical or inconsistent values and ambiguous units',()=>{
   for(const fields of [{ke_open_WmK:'1.0'},{ke_closed_WmK:'1.1'},{n_cm3:'-1e19'},{status:'unknown'},{basis:''},{method:''},
     {kL_method:'RTA'},{dim:'2'},{evidence:''},{direction:'xy'},{n_m3:'1e24'},{n_cm3:'0'},{sigma_Sm:'-1'},{tau_fs:'1'},

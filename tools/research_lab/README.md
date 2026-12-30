@@ -69,7 +69,7 @@ python -B -X utf8 tools/research.py --standalone --data "examples" --out "../sna
 }
 ~~~
 
-flvec 须人工核对同批结构、原子顺序、质量、单位和路径，不接收 fleig。DOS 读取 eV 轴的非 k 分辨格式。自动归集仅匹配同目录、相同前缀且能量网格一致的总 DOS 与投影。不同前缀需核对来源后用 plots.json 显式指定。投影采用 LDOS 汇总，不重复叠加磁量子数列，下自旋向下镜像。非标准图可用“自定义曲线”模板。
+flvec 须人工核对同批结构、原子顺序、质量、单位和路径，不接收 fleig。DOS 读取 eV 轴的非 k 分辨格式。总 DOS 与投影表如有表头，须在首列标明 eV（如 `# E (eV)`），仅在态密度列写 `states/eV` 不足以确定能量单位。无表头时按 eV 读取，请先核实单位。自动归集仅匹配同目录、相同前缀且能量网格一致的总 DOS 与投影。不同前缀需核对来源后用 plots.json 显式指定。投影采用 LDOS 汇总，不重复叠加磁量子数列，下自旋向下镜像。非标准图可用“自定义曲线”模板。
 
 ## 收敛分析
 
@@ -90,7 +90,7 @@ flvec 须人工核对同批结构、原子顺序、质量、单位和路径，�
 | 字段 | 约定 |
 |---|---|
 | material、model、series、method | 材料、同一结构与物理模型、序列、计算方法。方法需区分 DP、EPW-SERTA、EPW-IBTE 等 |
-| T_K、n_cm3、carrier、basis、direction | K、正的 cm⁻³ 浓度幅值、n 或 p、坐标基准、方向。也可用 n_m3。标量或独立对角分量才使用标量公式 |
+| T_K、n_cm3、carrier、basis、direction | K、正的 cm⁻³ 浓度幅值、n 或 p、坐标基准、方向。也可用 n_m3，按十进制指数减 6 换算。如 n_m3 的 1e23 和 n_cm3 的 1e17 在查重与合并时视为同一浓度。标量或独立对角分量才使用标量公式 |
 | S_uVK、sigma_Sm、sigma_over_tau | μV/K、S/m、S/(m·s)。可换算 S_VK、S_mVK、sigma_Scm。重复单位列须一致 |
 | tau_fs、tau_kind、mu_cm2Vs | fs、τ 物理定义、cm²/(V·s)。支持 tau_ps、tau_ns、mu_m2Vs。只有 constant、transport 或 DP 允许乘 σ/τ，另需核实其适用性 |
 | ke_open_WmK、ke_closed_WmK、kL_WmK、kL_method | 热导率均为 W/(m·K)。晶格项用于合成时要求填 CONV。开、闭路均提供时核对一致性 |
