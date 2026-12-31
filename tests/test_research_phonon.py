@@ -55,6 +55,13 @@ class PhononTests(unittest.TestCase):
         self.assertEqual([m["f"] for m in p["modes"]], [-1, 0, 1])
         self.assertEqual(p["modes"][0]["u"], [1, 0, 0, 0, 0, 0])
 
+    def test_index_attribute_tolerates_surrounding_whitespace(self):
+        # INDEX=" 1 " 不应因拼接出 TYPE_NAME. 1 而误报原子类型或顺序不符。
+        s, p = parse_xml(xml().replace('INDEX="1"', 'INDEX=" 1 "'))
+        clean, _ = parse_xml(xml())
+        self.assertEqual(s, clean)
+        self.assertEqual(p["modes"][0]["u"], [1, 0, 0, 0, 0, 0])
+
     def test_weights_are_different_measures(self):
         s = {"labels": ["X", "Y", "X"], "masses": [2, 6, 2]}
         u = [0.5, 0.5, 0, 0, 0, 0] + [0, 0, 0.5, 0, 0.5, 0] + [0] * 6

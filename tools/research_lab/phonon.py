@@ -49,7 +49,8 @@ def geometry(root):
         item = data.find("ATOM." + str(n))
         if item is None:
             raise ValueError("原子序号不完整")
-        index = item.get("INDEX", "")
+        # QE XML 属性可能带前导/尾随空格（如 INDEX=" 1"），拼接查找前先去除。
+        index = item.get("INDEX", "").strip()
         name = data.findtext("TYPE_NAME." + index, "").strip()
         if (
             not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,11}", name)
