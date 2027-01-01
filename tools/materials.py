@@ -105,13 +105,13 @@ def born(source, atoms, order):
     lines = [s.strip() for s in source.read_text(encoding="utf-8-sig").splitlines()
              if s.strip() and set(s.strip()) != {"-"}]
 
-    def locate(heading):
-        indices = [i for i, s in enumerate(lines) if s.upper().startswith(heading)]
+    def locate(heading, *, exclude=None):
+        indices = [i for i, s in enumerate(lines) if s.upper().startswith(heading)
+                   and (exclude is None or exclude not in s.upper())]
         require(len(indices) == 1, f"expected one {heading} block")
         return indices[0] + 1
 
-    start = locate("MACROSCOPIC STATIC DIELECTRIC TENSOR")
-    require("IONIC" not in lines[start-1].upper(), "use the electronic dielectric response")
+    start = locate("MACROSCOPIC STATIC DIELECTRIC TENSOR", exclude="IONIC")
     eps = np.array([numbers(lines[start+i], 3) for i in range(3)])
     require(np.allclose(eps, eps.T, atol=1e-5) and min(np.linalg.eigvalsh(eps)) > 0,
             "check electronic dielectric tensor")

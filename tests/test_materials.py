@@ -83,6 +83,33 @@ class MaterialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.born(source, 2, "raw")
 
+    def test_born_selects_electronic_not_ionic_contribution(self):
+        electronic = ("MACROSCOPIC STATIC DIELECTRIC TENSOR (including local field effects in DFT)\n"
+                      "2 0 0\n0 3 0\n0 0 4\n")
+        ionic = ("MACROSCOPIC STATIC DIELECTRIC TENSOR IONIC CONTRIBUTION\n"
+                 "8 0 0\n0 7 0\n0 0 6\n")
+        charges = ("BORN EFFECTIVE CHARGES (including local field effects)\n"
+                   "ion 1\n1 0 0 0\n2 0 0 0\n3 0 0 0\n")
+        source = self.work / "OUTCAR"
+        for name, blocks, ok in (
+            ("after", electronic + charges + ionic, True),
+            ("before", ionic + electronic + charges, True),
+            ("ionic-only", ionic + charges, False),
+            ("ambiguous", electronic + ionic + electronic + charges, False),
+        ):
+            with self.subTest(name=name):
+                source.write_text(blocks, encoding="utf-8")
+                dest = self.work / name
+                run = subprocess.run([sys.executable, "-B", str(ROOT / "tools/materials.py"),
+                                      "born", str(source), str(dest), "--atoms", "1", "--order", "raw"],
+                                     capture_output=True, text=True, timeout=30)
+                self.assertEqual(run.returncode, 0 if ok else 2, run.stderr)
+                if ok:
+                    self.assertEqual(dest.read_text(encoding="utf-8").splitlines(),
+                                     ["default", "2 0 0 0 3 0 0 0 4", "0 0 0 0 0 0 0 0 0"])
+                else:
+                    self.assertFalse(dest.exists())
+
     def test_straight_k_line(self):
         source = self.work / "bands"
         args = argparse.Namespace(source=source, cell=CELL, band=2, first=1, center=3, last=5)
