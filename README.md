@@ -1,6 +1,6 @@
 # Thermoelectric Workbench · 热电研究台
 
-**v0.3.0** · [Updates, rollback and multi-site monitoring](docs/updates.md) · Use Update-Workbench.cmd to check manually. Earlier versions need a one-time side-by-side install.
+**[v0.3.1](CHANGELOG.md#031)** · [Updates, rollback and multi-site monitoring](docs/updates.md) · Use Update-Workbench.cmd to check manually. Users of 0.2.x and earlier need a one-time side-by-side install.
 
 [简体中文](README.zh-CN.md) · [Calculation tutorial](docs/workflow.md) · [27 stages](docs/stages.md) · [Job monitor](docs/monitor.md) · [Offline demo](https://dkren821.github.io/thermoelectric-workbench/) · [MIT](LICENSE)
 

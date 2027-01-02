@@ -1,6 +1,6 @@
 # 热电研究台 · Thermoelectric Workbench
 
-**v0.3.0** · [更新、回退与多站点监控](docs/updates.md#中文)　双击 Update-Workbench.cmd 手动检查。旧版用户请先看迁移说明。
+**[v0.3.1](CHANGELOG.md#031)** · [更新、回退与多站点监控](docs/updates.md#中文)　双击 Update-Workbench.cmd 手动检查。0.2.x 及更早版本的用户请先看迁移说明。
 
 [English](README.md) · [完整计算教程](docs/workflow.zh-CN.md) · [27 阶段手册](docs/stages.zh-CN.md) · [作业查询](docs/monitor.zh-CN.md) · [在线演示](https://dkren821.github.io/thermoelectric-workbench/) · [MIT](LICENSE)
 

@@ -4,7 +4,7 @@ title: "Thermoelectric Workbench"
 type: software
 authors:
   - name: "dkren821"
-version: "0.3.0"
+version: "0.3.1"
 license: MIT
 repository-code: "https://github.com/dkren821/thermoelectric-workbench"
 url: "https://dkren821.github.io/thermoelectric-workbench/"

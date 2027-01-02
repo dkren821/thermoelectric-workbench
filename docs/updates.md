@@ -2,7 +2,7 @@
 
 ## English
 
-**Moving from 0.2.x or earlier.** Those copies cannot check for updates. Once a new version is published, download the named workbench ZIP and SHA256SUMS.txt from [official releases](https://github.com/dkren821/thermoelectric-workbench/releases). Compare SHA-256 with `Get-FileHash` or `sha256sum`. Extract to a fresh directory. Keep your old folder. For a clone, fetch a reviewed official tag, then use `git worktree add --detach ../workbench-030 v0.3.0` when that tag exists. Do not overlay folders or use automatic source archives as update packages.
+**Moving from 0.2.x or earlier.** Those copies cannot check for updates. Once a new version is published, download the named workbench ZIP and SHA256SUMS.txt from [official releases](https://github.com/dkren821/thermoelectric-workbench/releases). Compare SHA-256 with `Get-FileHash` or `sha256sum`. Extract to a fresh directory. Keep your old folder. For a clone, fetch a reviewed official tag, then use `git worktree add --detach ../workbench-031 v0.3.1` when that tag exists. Do not overlay folders or use automatic source archives as update packages.
 
 Open **Update-Workbench.cmd** or use the commands below. Check and install contact GitHub only on request. Startup displays the last known newer release without network access. Use the **original launcher** after installing. Each root has its own selection under `~/.te-workbench/installs/`. Direct commands inside old folders stay pinned to that folder. Keep run directories, private profiles, notes and custom code in place. Pass explicit paths to the selected version, review relative paths and port local code separately. Nothing is silently migrated, executed during install, or deleted.
 
@@ -31,7 +31,7 @@ Use `run` in a terminal, `start` for a local background process or `once` for on
 
 ## 中文
 
-**从 0.2.x 或更早版本迁移**　旧版没有更新器。正式版发布后从[官方发布页](https://github.com/dkren821/thermoelectric-workbench/releases)获取带版本号的工作台 ZIP 和 SHA256SUMS.txt，用 `Get-FileHash` 或 `sha256sum` 对照后解压到新目录。保留原目录。Git 用户可在标签发布后取回正式标签，用 `git worktree add --detach ../workbench-030 v0.3.0` 新建工作树。不要覆盖解压。
+**从 0.2.x 或更早版本迁移**　旧版没有更新器。正式版发布后从[官方发布页](https://github.com/dkren821/thermoelectric-workbench/releases)获取带版本号的工作台 ZIP 和 SHA256SUMS.txt，用 `Get-FileHash` 或 `sha256sum` 对照后解压到新目录。保留原目录。Git 用户可在标签发布后取回正式标签，用 `git worktree add --detach ../workbench-031 v0.3.1` 新建工作树。不要覆盖解压。
 
 双击 `Update-Workbench.cmd`，回车检查，等计算空闲后按 Y 确认，或按 R 回退。跨平台命令见上方示例。离线启动只提示已知新版。安装时核验官方稳定版、两个附件的 GitHub 摘要及校验单。Git 版额外核对标签全部文件。校验无法替代发布者身份审查。切换只影响原启动器及其 `flow` 子命令，原目录直接执行的脚本仍使用原版本。保留原配置、科研数据、历史结果、自定义文件及版本目录。用显式路径引用数据与配置，按需手动迁移自己的扩展。失败后可直接使用旧目录。
 
@@ -39,6 +39,6 @@ Use `run` in a terminal, `start` for a local background process or `once` for on
 
 ## Maintainers · 维护者
 
-Use semantic versions. Update VERSION, CITATION.cff and CHANGELOG.md. Review `tools/release-files.txt` separately. Run `python -B tests/test_upgrade_watch.py` and `python -B tools/package_release.py --candidate ../candidate-030` in a trusted public checkout. Review the new files and checksums. After a separate authorization, build from the actual local tag with `python -B tools/package_release.py --tag v0.3.0 ../release-030`. Upload only the resulting ZIP, demo HTML and SHA256SUMS.txt to that tag's GitHub Release. Include the migration notice above. The packager never uploads anything.
+Use semantic versions. Update VERSION, CITATION.cff and CHANGELOG.md. Review `tools/release-files.txt` separately. Run `python -B tests/test_upgrade_watch.py` and `python -B tools/package_release.py --candidate ../candidate-031` in a trusted public checkout. Review the new files and checksums. After a separate authorization, build from the actual local tag with `python -B tools/package_release.py --tag v0.3.1 ../release-031`. Upload only the resulting ZIP, demo HTML and SHA256SUMS.txt to that tag's GitHub Release. Include the migration notice above. The packager never uploads anything.
 
 版本遵循主版本、次版本、修订号。先更新上述版本文件与变更日志，单独审核公开文件白名单。候选包只取白名单文件。获得发布授权后按正式标签重新构建并对照校验单。发布说明保留上面的旧版迁移提示。禁止将本机私有配置、缓存、科研记录、站点文件或整个开发目录打包。

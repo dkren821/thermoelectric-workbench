@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1
+
+- [#4](https://github.com/dkren821/thermoelectric-workbench/pull/4) · Enryu-A · Phonon dispersion imports reject empty path endpoints and conflicting branch labels at the same path point. `Gamma` and `Γ` remain equivalent.
+  声子色散导入会拒绝空端点和同一路径点各声子支不一致的分段标签，仍兼容 `Gamma` 和 `Γ`。
+- [#5](https://github.com/dkren821/thermoelectric-workbench/pull/5) · pingan-hub · The QE phonon XML reader trims whitespace around atom type `INDEX` values before looking up the species and mass.
+  QE 声子 XML 读取器会先去掉原子类型 `INDEX` 两端的空白，再查找元素和质量。
+- [#6](https://github.com/dkren821/thermoelectric-workbench/pull/6) · cvbxz2131 · VASP BORN export uses the single electronic dielectric tensor even when a separate ionic contribution is present. Missing or multiple electronic blocks still stop the export.
+  VASP BORN 导出只取唯一的电子介电张量，忽略单列的离子贡献。缺少电子张量或存在多个电子张量时仍停止导出。
+
+Users upgrading from 0.2.x or earlier should verify the ZIP and install it in a new folder, or use a separate Git worktree. See the [migration guide](docs/updates.md).
+从 0.2.x 或更早版本迁移时，请校验 ZIP 后解压到新目录，或使用独立的 Git 工作树。详见[中文迁移说明](docs/updates.md#中文)。
+
 ## 0.3.0
 
 - Desktop V3 shares the existing analysis and monitoring UI. Open an optional Windows WebView2 window or the browser. Query configured PBS/Slurm queues on demand, filter by site, and inspect local watcher snapshots separately. An unavailable site keeps its prior evidence.
