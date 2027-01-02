@@ -69,8 +69,8 @@ def dispersion(text):
         f = finite(row["signed_freq_THz"])
         if abs(f * CM1_PER_THZ - finite(row["signed_freq_cm1"])) > 0.0003:
             raise ValueError("频率单位冲突")
-        segment = row["segment"].replace("Gamma", "Γ").split("-")
-        if len(segment) != 2:
+        segment = [s.strip() for s in row["segment"].replace("Gamma", "Γ").split("-")]
+        if len(segment) != 2 or not all(segment):
             raise ValueError("需要分段标签")
         if idx == len(points):
             if last is None:
@@ -82,6 +82,8 @@ def dispersion(text):
             last = segment
             points.append((q, x))
             branches.append([])
+        elif segment != last:
+            raise ValueError("同一路径点的各支分段标签不一致")
         if idx != len(points) - 1 or points[-1] != (q, x) or branch != len(branches[-1]) + 1:
             raise ValueError("路径点或支号有缺失、错序或重复")
         branches[-1].append(f)

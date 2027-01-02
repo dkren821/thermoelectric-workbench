@@ -105,13 +105,21 @@ class ChartTests(unittest.TestCase):
         c = charts.dispersion(data)
         self.assertEqual(c["ticks"], [[0, "Γ"], [2, "X"], [3, "M"]])
         self.assertEqual(c["series"][0]["y"], [-1] * 4)
+        # Gamma and Γ are aliases, including within one point.
+        alias = data.replace("Gamma-X", " Γ - X ", 1)
+        self.assertEqual(charts.dispersion(alias)["ticks"], c["ticks"])
+        rows = data.splitlines()
+        rows[2] = rows[2].replace("Gamma-X", "Gamma-L")
         for bad in [
             data.replace("X-M", "R-M"),
+            "\n".join(rows),  # only branch 2 disagrees
+            data.replace("Gamma-X", "-X"),
+            data.replace("X-M", "X- "),
             data.replace("-33.", "33."),
             data.replace("0,1,", "0,3,", 1),
             data.rsplit("\n", 2)[0],
         ]:
-            with self.assertRaises(ValueError):
+            with self.subTest(data=bad), self.assertRaises(ValueError):
                 charts.dispersion(bad)
 
     def test_dos_total_and_spin_projections(self):
