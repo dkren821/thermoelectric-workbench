@@ -1,5 +1,7 @@
 # Thermoelectric Workbench · 热电研究台
 
+**v0.3.0** · [Updates, rollback and multi-site monitoring](docs/updates.md) · Use Update-Workbench.cmd to check manually. Earlier versions need a one-time side-by-side install.
+
 [简体中文](README.zh-CN.md) · [Calculation tutorial](docs/workflow.md) · [27 stages](docs/stages.md) · [Job monitor](docs/monitor.md) · [Offline demo](https://dkren821.github.io/thermoelectric-workbench/) · [MIT](LICENSE)
 
 Prepare reproducible inputs for QE, EPW, VASP and ShengBTE, inspect scheduler and solver evidence separately, then follow a plotted value back to its inputs. The command line generates local, PBS and Slurm scripts for review. You choose the material model and run the external programs.

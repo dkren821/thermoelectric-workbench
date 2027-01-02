@@ -1,5 +1,7 @@
 # 热电研究台 · Thermoelectric Workbench
 
+**v0.3.0** · [更新、回退与多站点监控](docs/updates.md#中文)　双击 Update-Workbench.cmd 手动检查。旧版用户请先看迁移说明。
+
 [English](README.md) · [完整计算教程](docs/workflow.zh-CN.md) · [27 阶段手册](docs/stages.zh-CN.md) · [作业查询](docs/monitor.zh-CN.md) · [在线演示](https://dkren821.github.io/thermoelectric-workbench/) · [MIT](LICENSE)
 
 从晶体结构开始，为 QE、EPW、VASP 和 ShengBTE 准备输入、生成本地或 PBS、Slurm 运行脚本，检查程序输出，再把声子、收敛曲线和热电性能放进同一个工作台。材料模型、参数选择和实际运行由研究者控制。

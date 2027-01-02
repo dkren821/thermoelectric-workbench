@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Check official stable releases on demand. Confirm an idle-time update or roll back without replacing your install, data or Git branch. Verify asset digests, checksums and Git content.
+- Monitor multiple sites and job IDs in a single read-only process. Keep an offline cache, interruption status and local event inbox. No unattended scheduler operations.
+- **Migrating from 0.2.x** · Download the versioned ZIP from Releases, verify SHA256SUMS.txt and unpack separately, or use a new Git worktree. Keep the original. See [instructions](docs/updates.md).
+- **从旧版迁移** · 原版没有更新器。请核验正式版 ZIP 后另目录解压或新建 Git 工作树。保留旧版、私人配置与科研数据，见[中文说明](docs/updates.md#中文)。
+
 ## 0.2.0
 
 - Prepare inputs, parameter scans and run scripts across 27 stages for Quantum ESPRESSO, EPW, VASP and ShengBTE. Use local execution, PBS or Slurm with a reviewed configuration.

@@ -26,7 +26,8 @@ POST = {
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, epilog="watch --help: multi-site cache, notifications and recovery")
+    p.add_argument("--version", action="version", version="TE Workbench " + (core.ROOT / "VERSION").read_text(encoding="ascii").strip())
     sub = p.add_subparsers(dest="action", required=True)
     sub.add_parser("catalog", help="export the stage catalog and blank cards as JSON")
     plan = sub.add_parser("plan", help="list dependencies or inspect one stage")
@@ -231,8 +232,12 @@ def execute(a):
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    argv = sys.argv[1:] if argv is None else argv
     try:
+        if argv[:1] == ["watch"]:
+            from . import watch
+            return watch.main(argv[1:])
+        args = parser().parse_args(argv)
         result = execute(args)
         if isinstance(result, int):
             return result
