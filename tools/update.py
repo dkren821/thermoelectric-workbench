@@ -211,9 +211,11 @@ def consent(action, yes):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv[:1] == ["flow"]:
+    if argv[:1] in (["flow"], ["desktop"]):
+        target = Installation().current / "tools" / (argv[0] + ".py")
+        require(target.is_file(), "Selected version lacks this entry. Use the original offline launcher.")
         return subprocess.call([sys.executable, "-B", "-X", "utf8",
-                                Installation().current / "tools/flow.py", *argv[1:]])
+                                target, *argv[1:]])
     ap = argparse.ArgumentParser(description=__doc__, epilog="flow ... runs the selected flow CLI.")
     ap.add_argument("action", choices=("status", "launch", "check", "install", "rollback", "menu"),
                     nargs="?", default="status")

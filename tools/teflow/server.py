@@ -1,4 +1,4 @@
-"""Small, opt-in loopback viewer. One fixed profile per process. No file server."""
+"""Opt-in loopback viewer. All profiles and cache paths are fixed before serving."""
 from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,14 +11,17 @@ import webbrowser
 from .monitor import QueryError, snapshot
 
 
-def create(profile, port=0, collect=snapshot):
+def create(profile, port=0, collect=snapshot, *, data=None, cache=None):
     from ..research_lab.site import build, render_html
-    data = build()
-    data["liveJobs"] = {"interval": profile["refresh_seconds"]}
-    page = render_html(data, live=True).encode("utf-8")
+    data = dict(build() if data is None else data)
+    if profile is not None:
+        data["liveJobs"] = {"interval": profile["refresh_seconds"], "scheduler": profile["scheduler"]}
+    if cache is not None:
+        data["localCache"] = True
+    page = render_html(data, live=profile is not None or cache is not None).encode("utf-8")
     route = "/" + secrets.token_urlsafe(24) + "/"
     gate = threading.Lock()
-    last = 0.0
+    last = {}
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -42,8 +45,9 @@ def create(profile, port=0, collect=snapshot):
             self.reply(404)
 
         def do_POST(self):
-            nonlocal last
-            if (self.path != route + "jobs" or self.headers.get("Host") != host
+            local = self.path == route + "cache" and cache is not None
+            if (not (local or (self.path == route + "jobs" and profile is not None))
+                    or self.headers.get("Host") != host
                     or self.headers.get("Origin") != "http://" + host
                     or self.headers.get("X-Workbench-Read") != "jobs"
                     or self.headers.get("Content-Length", "0") != "0"
@@ -52,16 +56,14 @@ def create(profile, port=0, collect=snapshot):
             if not gate.acquire(blocking=False):
                 return self.reply(409)
             try:
-                if time.monotonic() - last < 2:
+                if self.path in last and time.monotonic() - last[self.path] < 2:
                     return self.reply(429)
-                last = time.monotonic()
+                last[self.path] = time.monotonic()
                 try:
-                    result = collect(profile)
+                    result = cache() if local else collect(profile)
                     self.reply(200, json.dumps(result, ensure_ascii=False, allow_nan=False).encode(), "application/json")
-                except QueryError as exc:
-                    self.reply(502, str(exc).encode())
-                except (OSError, ValueError, KeyError, TypeError):
-                    self.reply(502, b"Invalid response. Check the CLI snapshot.")
+                except (QueryError, OSError, ValueError, KeyError, TypeError):
+                    self.reply(502, b"Read failed. Check the profile or local cache.")
             finally:
                 gate.release()
 

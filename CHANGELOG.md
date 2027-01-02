@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Desktop V3 shares the existing analysis and monitoring UI. Open an optional Windows WebView2 window or the browser. Query configured PBS/Slurm queues on demand, filter by site, and inspect local watcher snapshots separately. An unavailable site keeps its prior evidence.
+- 桌面版 V3 与浏览器共用分析和监控界面。按需查询多站点队列，单独查看本地监控。站点失联保留上次记录，作业出队标为待核实。
 - Check official stable releases on demand. Confirm an idle-time update or roll back without replacing your install, data or Git branch. Verify asset digests, checksums and Git content.
 - Monitor multiple sites and job IDs in a single read-only process. Keep an offline cache, interruption status and local event inbox. No unattended scheduler operations.
 - **Migrating from 0.2.x** · Download the versioned ZIP from Releases, verify SHA256SUMS.txt and unpack separately, or use a new Git worktree. Keep the original. See [instructions](docs/updates.md).

@@ -167,9 +167,12 @@ def render_html(result, *, live=False):
     else:
         html = html.replace("</style>", (WEB / "flow.css").read_text(encoding="utf-8") + "</style>")
     if live:
-        if not result.get("liveJobs") or result.get("publicDemo"):
+        if not (result.get("liveJobs") or result.get("localCache")) or result.get("publicDemo"):
             raise ValueError("live mode requires the loopback viewer")
         html = html.replace("connect-src 'none'", "connect-src 'self'")
+    if result.get("desktop"):
+        html = html.replace("<title>热电研究台 · 本地科研工作台</title>",
+                            "<title>热电研究台 · Desktop V3</title>")
     return html.replace("__APP__", app).replace("__DATA__", payload)
 
 

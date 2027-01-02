@@ -25,6 +25,8 @@ python tools/replay.py ../te-demo --open
 
 仅看界面可用 `python tools/research.py --standalone --data examples --open`。Windows 也可双击 `打开科研工作台.cmd`。在线演示只包含固定的合成数据。
 
+**[桌面版 V3](docs/monitor.zh-CN.md#桌面版-v3)**　双击 `Start-Desktop.cmd` 或运行 `python tools/update.py desktop --jobs`。可选装 [Windows 原生窗口](docs/monitor.zh-CN.md#windows-原生窗口)，未安装时使用本机浏览器。加 `--config ../station.local.json` 启用队列查询，使用 SSH 时再加 `--authorized-remote`。启动时不查询，点击「立即查询服务器」读取本人作业。
+
 ## 准备自己的计算
 
 ```sh

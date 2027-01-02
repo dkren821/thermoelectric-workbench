@@ -58,6 +58,7 @@ LICENSE
 README.md
 README.zh-CN.md
 SECURITY.md
+Start-Desktop.cmd
 Start-Workbench.cmd
 THIRD_PARTY_NOTICES.md
 Update-Workbench.cmd
@@ -119,6 +120,7 @@ examples/vasp-scf.json
 requirements.txt
 tests/README.md
 tests/test_demo_browser.py
+tests/test_desktop.py
 tests/test_epw_assets.py
 tests/test_epw_restart.py
 tests/test_examples.py
@@ -147,8 +149,11 @@ tests/test_trace.py
 tests/test_transport.py
 tests/test_transport_guards.py
 tests/test_upgrade_watch.py
+tools/Build-Desktop.ps1
+tools/Desktop.cs
 tools/_inputs.py
 tools/build_demo.py
+tools/desktop.py
 tools/flow.py
 tools/guide.py
 tools/jobkit.py

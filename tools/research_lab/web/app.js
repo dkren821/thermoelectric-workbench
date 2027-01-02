@@ -119,7 +119,7 @@ function renderNav(){
   $('#rail').innerHTML='<div class="brand"><div class="logo">'+icon('atom',30)+'</div><div>热电研究台<small>THERMO LAB</small></div></div>'+
     '<nav>'+routes.map(([key,title,ico],i)=>(group(i)?'<h6>'+group(i)+'</h6>':'')+
     '<button data-act="go" data-id="'+key+'" class="'+(key===state.page?'chosen':'')+'">'+icon(ico,19)+title+'</button>').join('')+
-    '</nav><div class="rail-footer"><b><i class="dot"></i> '+(DB.liveJobs?'本机只读服务':'本地离线')+'</b><span>'+(DB.liveJobs?'作业按配置查询':'只读快照 · 无站点连接')+'</span></div>'
+    '</nav><div class="rail-footer"><b><i class="dot"></i> '+(DB.desktop?'Desktop V3 · '+esc(DB.desktop):DB.liveJobs?'本机只读服务':'本地离线')+'</b><span>'+(DB.liveJobs?'只读查询 · 已配置站点':'只读快照 · 无站点连接')+'</span></div>'
   $('#topbar').innerHTML='<button aria-label="导航" id="nav-open" data-act="menu">'+icon('menu',20)+'</button>'+
     select('scope',[['','全部任务'],...DB.tasks.map(t=>[t.key,t.material+' / '+t.name])],state.task,'','scope')+
     '<span class="crumb">'+icon('right',13)+routes.find(r=>r[0]===state.page)[1]+'</span>'+

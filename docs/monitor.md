@@ -34,7 +34,29 @@ python tools/flow.py doctor --config ../station.local.json
 python tools/flow.py serve --config ../station.local.json --open
 ~~~
 
-The first command checks JSON and local executable resolution without invoking a solver or SSH. The second prints a random loopback URL ending in `#jobs`. Use that URL in your own browser if launching fails. The first query runs when **作业查询** opens. Choose **立即刷新** to refresh, or select a polling interval in **自动刷新**. Choose **关闭** for manual mode. The timer stops when leaving the page. Ctrl+C stops the service. Use a single browser tab. The server accepts only a fixed read operation at its random path, validates the Host and Origin headers, serves no filesystem tree, and listens only on 127.0.0.1.
+The first command checks JSON and local executable resolution without invoking a solver or SSH. The second prints a private loopback URL ending in `#jobs`. Use that URL in your own browser if launching fails. For PBS and Slurm, click **立即查询服务器** to read the queue. The `serve` command reads `local` records on first open. `refresh_seconds` sets polling after the first query. Use zero or choose **关闭** for manual mode. The timer stops when leaving the page. Ctrl+C stops the service. Use a single tab. Only fixed read operations are available. The server checks Host and Origin and binds to 127.0.0.1.
+
+## Desktop V3
+
+Choose a command from the project root. The first opens local example data. The others require your own approved profiles.
+
+~~~sh
+python tools/update.py desktop --data examples
+python tools/update.py desktop --jobs --config ../station.local.json --authorized-remote
+python tools/update.py desktop --jobs --profile a=../pbs.local.json --profile b=../slurm.local.json --authorized-remote --cache ../watch-state
+~~~
+
+- On Windows append `--jobs --config "absolute path to your profile" --authorized-remote` to the target of a shortcut to `Start-Desktop.cmd`. Omit `--authorized-remote` when using local commands. In **作业查询 → 服务器队列** click **立即查询服务器** to query all configured sites once. Filtering by site only changes the display. The page does not contact a cluster on startup, navigation or F5. Polling is off until you choose an interval.
+- A failed read stops polling and retains the last observation with its timestamp. Job IDs are scoped to the site. Disappearing active jobs are unknown. Historical terminal records remain visible. Inspect the exit code, program markers, convergence and scientific validity separately.
+- Connect any required VPN using your site's procedures. Optional `--require-local-ip` followed by your assigned local VPN IP requires a successful local bind before the query. This does not verify remote reachability or replace required site checks.
+- `--cache` points to a pre-existing `flow.py watch --state` directory. **本地监控 → 读取本地缓存** reads it without starting a watcher. You can also import `teflow/jobs-1` and `teflow/fleet-1` files. Manual query history lasts for the session. Export a private snapshot or use the [background watcher](updates.md) for continuity. Only listed remote logs are read. Local jobs can also use `run.log` in a specified work directory.
+- Use `--root` and `--data` as in the offline viewer. The same 27 stages, project records, plots, phonons and transport analysis are available. Profiles and directories are fixed at startup. Close the native window to stop the service or press Ctrl+C in browser mode. `--browser` always opens the browser. The offline launcher remains available.
+
+### Windows build
+
+Optional on Windows x64 with .NET Framework 4.8, WebView2 Runtime and PowerShell. The browser path requires no SDK. From the source folder, follow the [PowerShell steps](monitor.zh-CN.md#windows-原生窗口) to obtain the pinned Microsoft SDK, verify the three DLL hashes and compile locally. `python tools/desktop.py --check` clicks a simulated query in a hidden window with no cluster access. Success returns 0. The launcher selects an installed shell by its source digest under `%LOCALAPPDATA%\TEWorkbench\V3`. Rebuild in the newly selected version if the shell source changes. Earlier builds remain available for rollback. The public ZIP contains sources only, with no executables, DLLs or private profiles.
+
+## Inspect and import snapshots
 
 Filter by state, ID, name, stage or directory. Click a job ID to see the exit code, resources, last activity, reported errors and log excerpt. A failed refresh keeps the previous timestamp and shows a warning. A local scheduler query is still a real read. The static demo and ordinary offline snapshots do not poll.
 

@@ -34,7 +34,41 @@ python tools/flow.py doctor --config ../station.local.json
 python tools/flow.py serve --config ../station.local.json --open
 ~~~
 
-第一条只检查配置和本机命令能否找到，不运行求解器，也不连 SSH。第二条在本机显示带随机路径的地址，自动打开失败时将完整地址复制到自己浏览器。打开「作业查询」时发起首次查询。「立即刷新」手动读取，「自动刷新」可选间隔，「关闭」恢复手动模式。离开页面会停掉定时器。建议只开一个标签页。按 Ctrl+C 停止服务。服务仅监听 127.0.0.1，校验 Host 和 Origin，只提供当前配置的固定查询，不提供文件浏览、任意命令或任意路径接口。
+第一条只检查配置和本机命令，不运行求解器或 SSH。第二条显示带随机路径的本机地址。自动打开失败时将完整地址复制到自己的浏览器，勿分享。PBS 和 Slurm 要点击「立即查询服务器」才开始。`serve` 的 `local` 模式首次打开时读取本机记录。首次手动查询后按配置的 `refresh_seconds` 刷新，设为 0 可关闭。也可在「自动刷新」手动选择间隔，离开页面会停止。建议只开一个标签页。按 Ctrl+C 停止服务。服务仅监听 127.0.0.1，校验 Host 和 Origin，仅提供固定读取操作。
+
+## 桌面版 V3
+
+在项目根目录运行。第一条打开离线分析示例，第二条使用自己已核准的 SSH 配置，第三条显示多个站点并接入现有后台监控。按需任选一条。
+
+~~~sh
+python tools/update.py desktop --data examples
+python tools/update.py desktop --jobs --config ../station.local.json --authorized-remote
+python tools/update.py desktop --jobs --profile a=../pbs.local.json --profile b=../slurm.local.json --authorized-remote --cache ../watch-state
+~~~
+
+- Windows 可把 `Start-Desktop.cmd` 的快捷方式目标末尾加上 `--jobs --config "配置文件的绝对路径" --authorized-remote`。以后双击入口，在「作业查询 → 服务器队列」点击「立即查询服务器」。不使用 SSH 时省略 `--authorized-remote`。本机调度命令和 `local` 运行目录也支持读取。
+- 只使用自己核准的配置。别名 `a`、`b` 只作显示。点击一次查询所有已选站点，筛选只改变显示。启动、切页和 F5 不读远程。自动刷新默认关闭，显式选间隔才启用。失联后暂停刷新，保留旧记录及其核实时间。同号作业按站点区分。活动作业出队标未知，已结束的历史记录保留。调度结束、程序结束、收敛与科学有效性要分开判断。
+- 需要 VPN 时先按本站规则连接。可加 `--require-local-ip` 和 VPN 分配的本机地址，查询前检查该地址能否在本机绑定，失败则不发起 SSH。这仅检查本机地址，无法证明远程可达。站点若有强制预检，仍须走本站入口。
+- `--cache` 指向已有 `flow.py watch --state` 目录。点「本地监控 → 读取本地缓存」或导入 `teflow/jobs-1`、`teflow/fleet-1` 文件。查看缓存不启动后台程序。手动查询记录仅在当前会话有效，跨会话追溯请主动导出，或使用[独立监控](updates.md#中文)。缓存和导出含私人信息。日志只读取配置中明确列出的路径，`local` 作业也可从指定工作目录读取 `run.log`。
+- `--root` 和 `--data` 对应离线版项目目录和分析数据目录。使用相同的 27 阶段流程、记录、图谱、声子与输运分析。站点和目录参数在启动时固定，页面不能指定任意命令。浏览器模式用 Ctrl+C 关闭服务，原生窗口退出时自动停止。`--browser` 强制使用浏览器。原 `Start-Workbench.cmd` 保留离线入口。
+
+### Windows 原生窗口
+
+可选。需要 Windows x64、.NET Framework 4.8、WebView2 Runtime 和 PowerShell。Python 与浏览器模式不需要此构建。下载指定的 Microsoft WebView2 SDK 到新临时目录，或使用自行核验的同版本 SDK 解压目录。构建脚本核对三份 DLL 的 SHA-256，产物位于本机 `%LOCALAPPDATA%\TEWorkbench\V3`，不写入仓库。以下命令从源码目录运行。
+
+~~~powershell
+$sdk = Join-Path $env:TEMP ("te-sdk-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $sdk | Out-Null
+$v = '1.0.3856.49'
+Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$v/microsoft.web.webview2.$v.nupkg" -OutFile "$sdk/sdk.zip"
+Expand-Archive -LiteralPath "$sdk/sdk.zip" -DestinationPath "$sdk/files"
+./tools/Build-Desktop.ps1 -Sdk "$sdk/files"
+python tools/desktop.py --check
+~~~
+
+自检在隐藏窗口点击合成队列，不连接服务器。成功退出码为 0。启动器按所选版本的窗口源码摘要寻找构建。更新后若窗口源码变化，请在新版本目录构建一次。旧构建保留以便回退。公开 ZIP 只含源码，不含 EXE、DLL 或个人配置。
+
+## 查看和导入快照
 
 按状态筛选，或输入作业号、名称、阶段和目录搜索。点击作业号查看退出码、资源、报错和末段日志。刷新失败时保留上次数据与时间，并显示警告。本机地址不要转发。在线演示及普通离线快照不会轮询。
 

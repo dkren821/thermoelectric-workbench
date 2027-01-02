@@ -21,6 +21,8 @@ Use a **new directory outside the checkout**. The replay starts with a two-site 
 
 For a standard-library preview, run `python tools/research.py --standalone --data examples --open`. Windows users can also double-click `Start-Workbench.cmd`. The [English UI guide](docs/guide.md) maps the Chinese controls.
 
+**[Desktop V3](docs/monitor.md#desktop-v3)** · Run `python tools/update.py desktop --jobs` or double-click `Start-Desktop.cmd`. The same analysis and monitoring pages open in the [optional Windows window](docs/monitor.md#windows-build) or a local browser. Add `--config ../station.local.json` to enable queue reads and `--authorized-remote` for SSH. Click **立即查询服务器** to query. No scheduler runs at startup.
+
 ## Run a small calculation locally
 
 [Two tested recipes](docs/real.md) cover Al finite displacements with ASE EMT and Phonopy, and a Si workflow using Quantum ESPRESSO. The Si recipe prepares one stage at a time, can explicitly run on one local core, and builds an offline report from 11 completed runs. Solver programs and potentials are obtained separately.

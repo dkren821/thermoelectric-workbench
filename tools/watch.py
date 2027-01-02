@@ -57,6 +57,13 @@ def load(folder):
     return data
 
 
+def public_view(packet):
+    """Only the local display fields, never the watcher's control token."""
+    if packet.get("format") != FORMAT or not isinstance(packet.get("sites"), dict):
+        raise ValueError("Unexpected monitor cache")
+    return {k: packet[k] for k in ("format", "sites", "phase", "sampled", "events", "synthetic") if k in packet}
+
+
 @contextlib.contextmanager
 def exclusive(folder):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -140,7 +147,7 @@ def fetch(name, src, adapter=None):
         row = {k: item.get(k, "") for k in ("id", "name", "state", "elapsed", "submitted",
                "workdir", "resources", "exit_code", "stage", "raw", "detail")}
         log = item.get("log") or {}
-        row["log"] = {k: log.get(k) for k in ("progress", "last_step", "errors", "tail",
+        row["log"] = {k: log.get(k) for k in ("engine", "progress", "last_step", "errors", "tail",
                                             "end_marker", "convergence")}
         if row["state"] == "canceled":
             row["state"] = "cancelled"
@@ -150,6 +157,7 @@ def fetch(name, src, adapter=None):
         row["checked"] = item.get("checked") or packet.get("created", "")
         jobs[ident] = row
     return dict(source=kind, scheduler=packet["scheduler"], checked=packet.get("created", ""),
+                synthetic=bool(packet.get("synthetic")),
                 jobs=jobs, notes=packet.get("notes") or [], stale=False)
 
 
